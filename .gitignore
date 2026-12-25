@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Packaged releases
+*.zip
+
+# WoW saved settings, if copied here for debugging
+WTF/
+SavedVariables/
+*.lua.bak
