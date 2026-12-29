@@ -47,6 +47,7 @@ local plateCVars = { nameplateOccludedAlphaMult = "0.4", nameplateMinAlpha = "0.
     nameplateNotSelectedAlpha = "-1" }
 C_CVar = { GetCVar = function(name) return plateCVars[name] or cvar end }
 C_NamePlate = { GetNamePlateForUnit = function(t)
+    assert(not t:find("^party") and not t:find("^raid"), "Raid<n>/Party<n> unit tokens are not allowed for this call.")
     local alpha = units[t].plateAlpha
     return alpha and { GetAlpha = function() return alpha end }
 end }
@@ -102,9 +103,9 @@ tick(); eq(list(), "Ann Bob Cid", "order survives token reshuffle")
 eq(cell(2).attrs.type, "macro", "cells run a macro")
 eq(cell(2).attrs.macrotext, "/cleartarget\n/targetexact Bob Stone", "targets by unquoted full name")
 eq(cell(1).attrs.macrotext, "/cleartarget\n/targetexact Ann", "no trailing space without a surname")
-units.party1 = P "Bob"
-tick(); eq(list(), "Ann Bob Cid", "no duplicate for group member")
-units.party1 = nil
+units.party1 = P "Bob"; units.party2 = P "Eve"; units.raid1 = units.party1
+tick(); eq(list(), "Ann Bob Cid", "group members are listed only through their nameplates")
+units.party1, units.party2, units.raid1 = nil, nil, nil
 units.nameplate2 = nil; units.nameplate8 = P "Dee"
 tick(); eq(list(), "Ann Cid Dee", "leaver's gap closes, newcomer appended")
 units.nameplate2 = P "Bob"
@@ -128,8 +129,9 @@ byNameOnly = false; second.range = nil
 combat = false; header.scripts.OnEvent(header, "PLAYER_REGEN_ENABLED")
 assert(not list():find(goneName) and list():find("Zed")); eq(cell(1).alpha, 1, "catches up after combat")
 units = { player = P "Me" }
-for i = 1, 40 do units["nameplate" .. i] = P("N" .. i); units["raid" .. i] = P("R" .. i) end
-tick(); eq(select(2, list():gsub("%S+", "")), 40, "capped at 40")
+for i = 1, 40 do units["nameplate" .. i] = P("N" .. i) end
+tick(); eq(select(2, list():gsub("%S+", "")), 40, "all 40 cells fill")
+eq(#ns.MergeRoster({}, { P "A", P "B", P "C" }, 2), 2, "list is capped at the limit")
 local grip = frames.NearbyFriendliesGrip
 units = { player = P "Me" }
 for i = 1, 10 do units["nameplate" .. i] = P("N" .. i) end

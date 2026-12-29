@@ -42,7 +42,7 @@ player's nameplate, so treat it as a good hint.
 
 ## Limits set by the game
 
-- **Nameplates:** strangers are only found while they have a nameplate. By default that means within
+- **Nameplates:** players, including your group, are only found while they have a nameplate. By default that means within
   40 yards, and players behind the camera may drop off the list.
 - **Combat:** the list freezes, because addons can't change clickable buttons during a fight. Dimming
   still updates. The grid can't be moved, resized or turned on or off until combat ends.
@@ -50,6 +50,6 @@ player's nameplate, so treat it as a good hint.
   leave the list when it ends. In battlegrounds and arenas buffs stay hidden between fights, so
   blessed players may stay listed.
 - **Instances:** friendly nameplates are restricted in dungeons, raids and battlegrounds, so the list
-  may only show your group. Group members can be listed from beyond blessing range.
+  may be empty there, even in a group.
 - **Line of sight:** your current target may stay bright, and nameplate addons that change
   transparency can interfere.

@@ -1,5 +1,4 @@
--- Finds friendly players through the game's unit tokens. There is no "list nearby players"
--- API: strangers are only reachable through their nameplates.
+-- Finds friendly players through their nameplates. There is no "list nearby players" API.
 local _, ns = ...
 
 -- The Forever client can hand addons unreadable "secret" values; comparing one is an error.
@@ -11,10 +10,8 @@ local function Readable(value)
 end
 ns.Readable = Readable
 
--- Group tokens come first because, unlike nameplate tokens, they survive the plate disappearing.
+-- Nameplate tokens only: GetNamePlateForUnit raises an error when given a party or raid token.
 local tokens = {}
-for i = 1, 4 do tokens[#tokens + 1] = "party" .. i end
-for i = 1, 40 do tokens[#tokens + 1] = "raid" .. i end
 for i = 1, 40 do tokens[#tokens + 1] = "nameplate" .. i end
 
 function ns.UnitId(unit)

@@ -48,6 +48,15 @@ file or changing the `.toc`.
 | `Grid.lua` | The grid, the once-a-second pulse, turning on and off |
 | `MinimapButton.lua` | The minimap button |
 
+## Game API docs
+
+- [Blizzard's generated API docs for Forever](https://github.com/Gethe/wow-ui-source/tree/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated),
+  from a public mirror of the game's own UI code. Start with `NamePlateDocumentation.lua`,
+  `UnitDocumentation.lua` and `UnitAuraDocumentation.lua`. `SecretPredicatesDocumentation.lua` explains
+  when the game hides values from addons. Use the `forever` branch; other branches cover other versions.
+- [Warcraft Wiki](https://warcraft.wiki.gg/wiki/World_of_Warcraft_API) has plainer explanations, but
+  covers every version of the game, so check anything important against the Forever docs.
+
 ## Tests
 
 From the repo root, with Lua installed:
